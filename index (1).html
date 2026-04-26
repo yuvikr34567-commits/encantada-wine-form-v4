@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wine Order - Encantada</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f0ece4;
+      color: #2c1a0e;
+      min-height: 100vh;
+      padding: 30px 16px 60px;
+    }
+
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 24px rgba(60,20,0,0.10);
+      overflow: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: #ffffff;
+      padding: 36px 24px 24px;
+      text-align: center;
+    }
+
+    .mouton-logo {
+      height: 110px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 16px;
+    }
+
+    .header h1 {
+      font-family: 'Georgia', serif;
+      font-size: 22px;
+      letter-spacing: 5px;
+      color: #1a0a00;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .encantada-logo {
+      height: 90px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .gold-divider {
+      border: none;
+      border-top: 2px solid #c9a96e;
+      margin: 0 24px;
+    }
+
+    /* ── DATE STRIP ── */
+    .date-strip {
+      background: #f7f4ef;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: #2c1a0e;
+      border-bottom: 1px solid #e0d0bb;
+    }
+
+    .date-strip .e-mini {
+      height: 36px;
+      object-fit: contain;
+      opacity: 0.85;
+    }
+
+    .date-strip .brand-name {
+      font-weight: bold;
+      font-size: 15px;
+      color: #1a0a00;
+      margin-right: 4px;
+    }
+
+    .date-strip label { font-weight: bold; color: #1a0a00; }
+
+    .date-strip input[type="date"] {
+      border: 1px solid #c9a96e;
+      border-radius: 3px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: #2c1a0e;
+      outline: none;
+      padding: 4px 10px;
+    }
+
+    /* ── SECTIONS ── */
+    .section { padding: 22px 24px 0; }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9c7a4a;
+      border-bottom: 1px solid #e0d0bb;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* ── CUSTOMER FIELDS ── */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      margin-bottom: 22px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group.full-width { grid-column: 1 / -1; }
+
+    .field-group label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9c7a4a;
+    }
+
+    .field-group input {
+      border: 1px solid #c9a96e;
+      border-radius: 3px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: #2c1a0e;
+      padding: 7px 10px;
+      outline: none;
+      width: 100%;
+    }
+
+    .field-group input:focus { border-color: #8b5c1e; }
+
+    /* ── WINE TABLE ── */
+    .wine-section { padding: 0 24px 0; }
+
+    .wine-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+    .wine-table thead tr { background: #1a0a00; color: #d4af6a; }
+
+    .wine-table thead th {
+      padding: 10px 12px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: normal;
+      text-align: left;
+    }
+
+    .wine-table thead th:nth-child(2),
+    .wine-table thead th:nth-child(3),
+    .wine-table thead th:nth-child(4) { text-align: right; }
+
+    .wine-table tbody tr { border-bottom: 1px solid #f0e4d0; transition: background 0.15s; }
+    .wine-table tbody tr:hover { background: #fdf7f0; }
+
+    .wine-table tbody td { padding: 10px 12px; color: #2c1a0e; }
+
+    .wine-table tbody td:nth-child(2),
+    .wine-table tbody td:nth-child(3),
+    .wine-table tbody td:nth-child(4) { text-align: right; }
+
+    .wine-table tbody td:nth-child(1) { font-style: italic; }
+
+    .qty-input {
+      width: 56px;
+      text-align: center;
+      border: 1px solid #c9a96e;
+      border-radius: 3px;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #2c1a0e;
+      background: #fff;
+      outline: none;
+    }
+
+    .qty-input:focus { border-color: #8b5c1e; }
+
+    /* ── TOTALS ── */
+    .totals-bar {
+      background: #1a0a00;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .total-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #9c7a4a; }
+    .total-amount { font-size: 18px; font-weight: bold; color: #d4af6a; min-width: 130px; text-align: right; }
+
+    /* ── PAYMENT ── */
+    .payment-section {
+      padding: 22px 24px;
+      background: #fdf7f0;
+      border-top: 1px solid #e0d0bb;
+    }
+
+    .payment-grid { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #3a2210; }
+    .payment-grid p span { color: #7a5030; }
+
+    /* ── WHATSAPP ── */
+    .whatsapp-wrap { padding: 20px 24px; text-align: center; }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 32px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .wa-btn:hover { background: #1ebe57; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    .footer { background: #1a0a00; padding: 18px 24px; text-align: center; }
+    .footer p { font-size: 13px; color: #9c7a4a; margin-bottom: 4px; }
+    .footer .rep-name { font-size: 15px; color: #d4af6a; font-style: italic; margin-bottom: 4px; }
+    .footer .phone { font-size: 13px; color: #b89060; }
+    .footer .thank-you { margin-top: 10px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #6b4c2a; }
+
+    @media (max-width: 500px) {
+      .fields-grid { grid-template-columns: 1fr; }
+      .wine-table thead th, .wine-table tbody td { padding: 8px 7px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img class="mouton-logo"
+         src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/6acccab2-3e41-44d6-86bc-b0d17ade17ec/2026-01-18T19-01-03-430Z-98f58fa7-chat-image-1768762863409-1.jpg"
+         alt="Mouton Noir Wine Group" />
+    <h1>Wine Order</h1>
+    <img class="encantada-logo"
+         src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/6acccab2-3e41-44d6-86bc-b0d17ade17ec/2026-01-18T19-01-03-281Z-b19be7c1-chat-image-1768762863261-0.jpg"
+         alt="Encantada" />
+  </div>
+
+  <hr class="gold-divider" />
+
+  <!-- DATE STRIP -->
+  <div class="date-strip">
+    <img class="e-mini"
+         src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/6acccab2-3e41-44d6-86bc-b0d17ade17ec/2026-01-18T19-01-03-281Z-b19be7c1-chat-image-1768762863261-0.jpg"
+         alt="E" />
+    <span class="brand-name">Encantada</span>
+    <label for="orderDate">Date:</label>
+    <input type="date" id="orderDate" />
+  </div>
+
+  <!-- CUSTOMER INFO — pre-filled -->
+  <div class="section">
+    <div class="section-title">Customer Information</div>
+    <div class="fields-grid">
+      <div class="field-group">
+        <label>Name *</label>
+        <input type="text" id="custName" value="Encantada Ocean Cottages" required />
+      </div>
+      <div class="field-group">
+        <label>Phone *</label>
+        <input type="tel" id="custPhone" value="(506) 6038-2574" required />
+      </div>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="custEmail" placeholder="email@example.com" />
+      </div>
+      <div class="field-group full-width">
+        <label>Delivery Address *</label>
+        <input type="text" id="custAddress" value="Esterillos Este, Puntarenas" required />
+      </div>
+    </div>
+  </div>
+
+  <!-- WINE TABLE -->
+  <div class="wine-section">
+    <div class="section-title" style="padding:0 0 6px;">Wine Selection</div>
+    <table class="wine-table">
+      <thead>
+        <tr>
+          <th>Wine</th>
+          <th>Unit Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="wineBody"></tbody>
+    </table>
+  </div>
+
+  <!-- TOTALS -->
+  <div class="totals-bar">
+    <span class="total-label">Total</span>
+    <span class="total-amount" id="totalDisplay">CRC 0</span>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="payment-section">
+    <div class="section-title">Payment Options</div>
+    <div class="payment-grid">
+      <p><strong>Company:</strong> Distribuidora E Importador Sabores Argentinos S.A. &nbsp;<span>CTA #909798654</span></p>
+      <p><strong>SINPE:</strong> <span>8365-8812</span></p>
+      <p><strong>USD IBAN (Scotia):</strong> <span>CR15 0123 0002 5010 2449 81</span></p>
+      <p><strong>CRC IBAN (BCR):</strong> <span>CR25 0102 0000 9097 9865 47</span></p>
+      <p style="margin-top:6px;">Please add our email to bank transfers: <strong>MoutonNoirWine@gmail.com</strong></p>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="whatsapp-wrap">
+    <button class="wa-btn" id="waBtn">📱 Send Order via WhatsApp</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Wine Rep</p>
+    <p class="rep-name">Cindy Lamb</p>
+    <p class="phone">📞 +1-917-328-4445 &nbsp;/&nbsp; +506-8792-4130</p>
+    <p class="thank-you">Thank you!</p>
+  </div>
+
+</div>
+
+<script>
+  const wines = [
+    { name: "Mas Fi Cava",                   price: 6970  },
+    { name: "La Playa Sauvignon Blanc",       price: 5400  },
+    { name: "Callia Chardonnay",              price: 5865  },
+    { name: "Rayun Rose'",                    price: 5400  },
+    { name: "Callia Pinot Grigio",            price: 6205  },
+    { name: "La Playa Cabernet Sauvignon",    price: 5400  },
+    { name: "Portillo Malbec",                price: 6630  },
+    { name: "Newen Pinot Noir",               price: 6630  },
+    { name: "La Fuenta",                      price: 9180  },
+    { name: "Del Fin Malbec",                 price: 11730 },
+    { name: "Tomero Malbec",                  price: 9180  },
+  ];
+
+  const tbody = document.getElementById("wineBody");
+  wines.forEach((w, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${w.name}</td>
+      <td>CRC ${w.price.toLocaleString()}</td>
+      <td><input class="qty-input" type="number" min="0" value="0"
+          data-price="${w.price}" data-index="${i}" oninput="recalc()" /></td>
+      <td id="sub-${i}">CRC 0</td>`;
+    tbody.appendChild(tr);
+  });
+
+  function fmt(n) { return "CRC " + n.toLocaleString(); }
+
+  function recalc() {
+    let total = 0;
+    wines.forEach((w, i) => {
+      const qty = parseInt(document.querySelector(`[data-index="${i}"]`).value) || 0;
+      const sub = qty * w.price;
+      total += sub;
+      document.getElementById(`sub-${i}`).textContent = fmt(sub);
+    });
+    document.getElementById("totalDisplay").textContent = fmt(total);
+  }
+
+  document.getElementById("orderDate").value = new Date().toISOString().slice(0, 10);
+
+  document.getElementById("waBtn").addEventListener("click", () => {
+    const name    = document.getElementById("custName").value.trim()    || "N/A";
+    const phone   = document.getElementById("custPhone").value.trim()   || "N/A";
+    const email   = document.getElementById("custEmail").value.trim();
+    const address = document.getElementById("custAddress").value.trim() || "N/A";
+    const date    = document.getElementById("orderDate").value          || "N/A";
+
+    // Header
+    let lines = [];
+    lines.push(`🍷 *WINE ORDER - ENCANTADA*`);
+    lines.push(`Date: ${date}`);
+    lines.push(``);
+    lines.push(`◆ *CUSTOMER INFORMATION*`);
+    lines.push(`Name: ${name}`);
+    lines.push(`Phone: ${phone}`);
+    if (email) lines.push(`Email: ${email}`);
+    lines.push(`Address: ${address}`);
+    lines.push(``);
+    lines.push(`◆ *WINE ORDER*`);
+
+    let total = 0;
+    let hasItems = false;
+
+    wines.forEach((w, i) => {
+      const qty = parseInt(document.querySelector(`[data-index="${i}"]`).value) || 0;
+      if (qty > 0) {
+        hasItems = true;
+        const sub = qty * w.price;
+        total += sub;
+        lines.push(`__________`);
+        lines.push(``);
+        lines.push(`${w.name}`);
+        lines.push(`CRC ${w.price.toLocaleString()} x ${qty} = CRC ${sub.toLocaleString()}`);
+        lines.push(``);
+      }
+    });
+
+    if (!hasItems) {
+      lines.push(`(No wines selected)`);
+    }
+
+    lines.push(`__________`);
+    lines.push(``);
+    lines.push(`*TOTAL: CRC ${total.toLocaleString()}*`);
+
+    const msg = encodeURIComponent(lines.join("\n"));
+    window.open(`https://wa.me/50687924130?text=${msg}`, "_blank");
+  });
+</script>
+</body>
+</html>
